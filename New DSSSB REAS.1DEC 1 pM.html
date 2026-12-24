@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADHIKARI MANTRA - DSSSB TGT Mock Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#edf5ff;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{text-align:center;padding:24px 12px;background:linear-gradient(120deg,#071426,#12416d);border-bottom:2px solid #27aaff}
+header h1{margin:0;color:#42baff;font-size:30px}
+header p{margin:7px 0 0;letter-spacing:1px}
+.container{max-width:1000px;margin:20px auto;padding:0 14px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.info,.timer{background:#102b49;padding:13px 16px;border:1px solid #28577e;border-radius:10px}
+.timer{color:#ffd166;font-size:21px;font-weight:bold}
+.progress{height:9px;background:#20364e;border-radius:20px;margin:16px 0;overflow:hidden}
+#bar{height:100%;width:0;background:#29aaff}
+.card{background:#10243c;border:1px solid #2a4d6d;border-radius:13px;padding:20px;margin:16px 0}
+.qno{color:#43baff;font-weight:bold;margin-bottom:12px}
+.en{font-size:17px;font-weight:bold;line-height:1.55}
+.hi{font-size:15px;color:#c7d9eb;line-height:1.7;margin-top:9px}
+.options{display:grid;gap:10px;margin-top:17px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#18324e;border:1px solid #345775;padding:12px;border-radius:9px;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:#36b5ff}
+.opt:has(input:checked){background:#12446b;border-color:#39baff}
+input[type=radio]{accent-color:#20aaff;margin-top:4px}
+.venn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.venn label{display:flex;align-items:center;gap:8px;background:#18324e;border:1px solid #345775;padding:8px;border-radius:10px;cursor:pointer}
+.venn label:has(input:checked){background:#12446b;border-color:#39baff}
+.venn svg{width:100%;max-height:160px}
+svg text{fill:white;font-size:12px;font-weight:bold;text-anchor:middle}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{padding:13px 20px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.submit{background:#10a879;color:white}
+.reset{background:#34506d;color:white}
+#result{display:none;background:#102b49;border:1px solid #2c75a5;border-radius:13px;padding:20px;margin:20px 0}
+.score{font-size:32px;color:#54c4ff;font-weight:bold}
+.review{padding:13px;margin:10px 0;background:#18324e;border-radius:8px;line-height:1.6}
+.good{color:#64e6a5}.bad{color:#ff9292}
+footer{text-align:center;color:#91a9c2;padding:24px}
+@media(max-width:600px){.venn{grid-template-columns:1fr}.card{padding:15px}.en{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>ADHIKARI MANTRA</h1>
+<p>SSC | BANK | DSSSB | DELHI POLICE</p>
+<p>DSSSB TGT COMPUTER SCIENCE MOCK TEST</p>
+</header>
+
+<div class="container">
+<div class="top">
+ <div class="info"><b>Questions:</b> 20 &nbsp; | &nbsp; <b>Time:</b> 15 Minutes</div>
+ <div class="timer">⏱ <span id="clock">15:00</span></div>
+</div>
+<div class="info"><b>Marking:</b> Correct +1 &nbsp; Wrong −0.25 &nbsp; Unattempted 0</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="quiz"></div>
+<div class="buttons">
+<button class="reset" onclick="resetTest()">Reset Test</button>
+<button class="submit" onclick="submitTest()">Submit Test</button>
+</div>
+<div id="result"></div>
+</div>
+<footer>© ADHIKARI MANTRA | Practice • Prepare • Succeed</footer>
+
+<script>
+const Q = [
+{n:21,en:"Manu starts from Point Y and drives 13 km towards South. He then takes a left turn, drives 56 km, turns right and drives 37 km. He then takes a right turn and drives 23 km. He takes a right turn, drives 27 km. He then turns right, drives 39 km, turns left and drives 23 km to stop at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90 degree turns only unless specified)",hi:"मनु बिंदु Y से दक्षिण की ओर 13 किमी चलता है। फिर बाएँ मुड़कर 56 किमी, दाएँ मुड़कर 37 किमी, दाएँ मुड़कर 23 किमी, दाएँ मुड़कर 27 किमी, दाएँ मुड़कर 39 किमी और बाएँ मुड़कर 23 किमी चलता है तथा बिंदु Z पर रुकता है। Y पर वापस पहुँचने के लिए उसे कितनी दूरी और किस दिशा में चलना चाहिए?",o:["62 km towards east","72 km towards west","66 km towards south","46 km towards south"],a:1},
+{n:22,en:"In a certain code language, A % B means ‘A is the daughter of B’; A + B means ‘A is the brother of B’; A - B means ‘A is the wife of B’; A # B means ‘A is the father of B’. How is R related to E if ‘R % O - U + T # E’?",hi:"एक निश्चित कूट भाषा में A % B का अर्थ है A, B की पुत्री है; A + B का अर्थ है A, B का भाई है; A - B का अर्थ है A, B की पत्नी है; A # B का अर्थ है A, B का पिता है। यदि ‘R % O - U + T # E’ है, तो R का E से क्या संबंध है?",o:["Father's brother's daughter / पिता के भाई की पुत्री","Father's brother's wife / पिता के भाई की पत्नी","Brother's wife / भाई की पत्नी","Brother's daughter / भाई की पुत्री"],a:0},
+{n:23,en:"Refer to the series: (Left) 5 S 4 A 6 $ 3 % T 2 # R ! 9 Ω G £ 1 + A (Right). If all the numbers are dropped from the series, which of the following will be seventh from the right?",hi:"श्रृंखला (बाएँ) 5 S 4 A 6 $ 3 % T 2 # R ! 9 Ω G £ 1 + A (दाएँ) में से सभी संख्याएँ हटा दी जाएँ, तो निम्नलिखित में से कौन-सा दाईं ओर से सातवाँ होगा?",o:["!","R","#","T"],a:1},
+{n:24,en:"Statements: All mats are lanterns. All mats are kings. All mats are jams. Conclusion I: All lanterns are jams. Conclusion II: Some jams are kings. Which conclusion(s) logically follow?",hi:"कथन: सभी मैट, लालटेन हैं। सभी मैट, राजा हैं। सभी मैट, जैम हैं। निष्कर्ष I: सभी लालटेन, जैम हैं। निष्कर्ष II: कुछ जैम, राजा हैं। कौन-सा निष्कर्ष अनुसरण करता है?",o:["Only Conclusion I follows / केवल निष्कर्ष I","Both Conclusions I and II follow / दोनों निष्कर्ष","Neither I nor II follows / कोई भी नहीं","Only Conclusion II follows / केवल निष्कर्ष II"],a:3},
+{n:25,en:"The letters GOBDAWS are arranged in reverse alphabetical order. How many letters will remain in their original positions?",hi:"शब्द GOBDAWS के प्रत्येक अक्षर को वर्णमाला के उल्टे क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?",o:["Zero / एक भी नहीं","Three / तीन","Two / दो","One / एक"],a:0},
+{n:26,en:"Select the Venn diagram that best illustrates the relationship between Mammals, Dogs and Animals.",hi:"उस वेन आरेख का चयन कीजिए जो स्तनधारी (Mammals), कुत्ते (Dogs) और पशु (Animals) के बीच संबंध को सर्वोत्तम रूप से दर्शाता है।",venn:true,a:0},
+{n:27,en:"Which letter-number cluster will replace the question mark (?) in the series? SUR67, ACZ88, IKH109, QSP130, ?",hi:"दी गई श्रृंखला SUR67, ACZ88, IKH109, QSP130, ? को पूरा करने के लिए प्रश्नचिह्न के स्थान पर कौन-सा अक्षर-संख्या समूह आएगा?",o:["YAX151","YAY151","YNX151","ZAX151"],a:0},
+{n:28,en:"Words: ATE, ACE, HUB, HET. In each word, each vowel is changed to the next letter in the English alphabet and each consonant to the immediately preceding letter. In how many resulting letter-clusters will no vowel appear?",hi:"शब्द ATE, ACE, HUB, HET में प्रत्येक स्वर को उसके अगले अंग्रेजी अक्षर से और प्रत्येक व्यंजन को उसके पिछले अंग्रेजी अक्षर से बदल दिया जाता है। इस प्रकार बने कितने अक्षर-समूहों में कोई स्वर नहीं होगा?",o:["Four / चार","Two / दो","One / एक","Three / तीन"],a:3},
+{n:29,en:"Select the set in which the numbers are related in the same way as in the sets (22, 17, 105) and (3, 4, 16). Operations must be performed on whole numbers, without splitting digits.",hi:"उस संख्या-समूह का चयन कीजिए जिसमें संख्याएँ उसी प्रकार संबंधित हों जैसे (22, 17, 105) और (3, 4, 16) में हैं। संख्याओं के अंकों को अलग-अलग किए बिना पूरी संख्या पर संक्रियाएँ करनी हैं।",o:["(17, 23, 55)","(5, 14, 16)","(19, 16, 66)","(23, 19, 111)"],a:3},
+{n:30,en:"What will come in place of the question mark (?) in the series? 1.25, 2.5, 5, 10, ?, 40",hi:"दी गई श्रृंखला 1.25, 2.5, 5, 10, ?, 40 में प्रश्नचिह्न के स्थान पर क्या आएगा?",o:["10","30","20","50"],a:2},
+{n:31,en:"HR Executive selection criteria: (1) Graduate with at least 50%. (2) At least 55% in written test. (3) At least 60% in interview. (4) Minimum age 25 years as on 1 January 2022. Neha was born on 15 June 1997. She secured 52% in graduation, 56% in written test and 60% in interview. Decide based on the criteria without assuming additional information.",hi:"HR कार्यकारी चयन मानदंड: (1) कम से कम 50% के साथ स्नातक। (2) लिखित परीक्षा में कम से कम 55%। (3) साक्षात्कार में कम से कम 60%। (4) 1 जनवरी 2022 तक न्यूनतम आयु 25 वर्ष। नेहा का जन्म 15 जून 1997 को हुआ। स्नातक में 52%, लिखित परीक्षा में 56% और साक्षात्कार में 60% अंक हैं। अतिरिक्त जानकारी माने बिना निर्णय कीजिए।",o:["Reject: experience not relevant / अनुभव प्रासंगिक नहीं","Reject: does not fulfil age criteria / आयु मानदंड पूरा नहीं","Required data missing / आवश्यक डेटा अधूरा","Select: meets all criteria / सभी मानदंड पूरे"],a:1},
+{n:32,en:"In a certain code language, LONG is coded as 3752 and KNIT is coded as 1634. What is the code for N?",hi:"एक निश्चित कूट भाषा में LONG को 3752 और KNIT को 1634 लिखा जाता है। N का कूट क्या है?",o:["1","5","4","3"],a:1},
+{n:33,en:"M, B, T, D, G and H live on six different floors numbered 1 to 6 from bottom to top. Only one person lives below T. Only one person lives between G and T. H lives on an even-numbered floor. B does not live below D. M does not live below B. How many people live between M and T?",hi:"M, B, T, D, G और H एक इमारत के छह अलग-अलग तलों पर रहते हैं। सबसे निचले तल का क्रमांक 1 और सबसे ऊपरी का 6 है। T के नीचे केवल एक व्यक्ति रहता है। G और T के बीच केवल एक व्यक्ति रहता है। H सम संख्या वाले तल पर रहता है। B, D के नीचे नहीं रहता और M, B के नीचे नहीं रहता। M और T के बीच कितने व्यक्ति रहते हैं?",o:["One / एक","Three / तीन","Two / दो","Four / चार"],a:2},
+{n:34,en:"What will replace (?) if '+' and '−' are interchanged and '×' and '÷' are interchanged? 1 + 46 − 11 ÷ 5 × 5 = ?",hi:"यदि '+' और '−' तथा '×' और '÷' को आपस में बदल दिया जाए, तो 1 + 46 − 11 ÷ 5 × 5 = ? में प्रश्नचिह्न के स्थान पर क्या आएगा?",o:["−36","−33","−32","−34"],a:3},
+{n:35,en:"Based on the English alphabetical order, three letter-clusters are alike. Which does NOT belong? (Odd one is not based on number or position of vowels/consonants.)",hi:"अंग्रेजी वर्णमाला क्रम के आधार पर तीन अक्षर-समूह एक समान हैं। कौन-सा समूह इस वर्ग में नहीं आता? (अंतर स्वरों/व्यंजनों की संख्या या स्थिति पर आधारित नहीं है।)",o:["HLG","YBX","CGB","LPK"],a:1},
+{n:36,en:"BCFB is related to EFIE and VWZV is related to YZCY. Following the same logic, HILH is related to which option?",hi:"BCFB का संबंध EFIE से और VWZV का संबंध YZCY से है। इसी तर्क के अनुसार HILH का संबंध किस विकल्प से होगा?",o:["KMNW","KLOK","KKNK","KLNK"],a:1},
+{n:37,en:"What should come in place of ? in the series? 3, 15, 51, 159, 483, ?",hi:"दी गई श्रृंखला 3, 15, 51, 159, 483, ? में प्रश्नचिह्न के स्थान पर क्या आएगा?",o:["1453","1454","1455","1452"],a:2},
+{n:38,en:"Seven people Y, T, M, D, F, X and O are sitting in a row facing north. Only four people sit to the right of X. Only three people sit between Y and X. F is the immediate neighbour of T and O. D sits fifth to the left of T. How many people sit between M and F?",hi:"Y, T, M, D, F, X और O सात व्यक्ति उत्तर की ओर मुँह करके एक पंक्ति में बैठे हैं। X के दाईं ओर केवल चार व्यक्ति हैं। Y और X के बीच केवल तीन व्यक्ति हैं। F, T और O का निकटतम पड़ोसी है। D, T के बाईं ओर पाँचवें स्थान पर है। M और F के बीच कितने व्यक्ति हैं?",o:["Four / चार","Five / पाँच","None / कोई नहीं","Two / दो"],a:3},
+{n:39,en:"Bibek is the brother of Charu. Charu is the mother of Devesh. Nishant is the husband of Charu. Lokesh is the brother of Devesh. Juliya is the mother of Charu. How is Lokesh related to Bibek?",hi:"बिबेक, चारू का भाई है। चारू, देवेश की माता है। निशांत, चारू का पति है। लोकेश, देवेश का भाई है। जूलिया, चारू की माता है। लोकेश का बिबेक से क्या संबंध है?",o:["Brother / भाई","Brother's son / भाई का पुत्र","Son / पुत्र","Sister's son / बहन का पुत्र"],a:3},
+{n:40,en:"Statement: Although District A has a large number of skilled workers, very few new manufacturing units have been established there in recent years. I. The district has an unreliable supply of electricity for industrial use. II. The government has recently opened several skill-development centers in the district. Which reason explains the statement?",hi:"कथन: यद्यपि जिला A में कुशल श्रमिकों की संख्या अधिक है, फिर भी हाल के वर्षों में वहाँ बहुत कम नई विनिर्माण इकाइयाँ स्थापित हुई हैं। I. जिले में औद्योगिक उपयोग के लिए बिजली की आपूर्ति अविश्वसनीय है। II. सरकार ने हाल ही में जिले में कई कौशल-विकास केंद्र खोले हैं। कौन-सा कारण कथन की व्याख्या करता है?",o:["Neither I nor II / न I न II","Only I / केवल I","Both I and II / I और II दोनों","Only II / केवल II"],a:1}
+];
+
+const explanations = {
+21:"अंतिम स्थिति Y से 72 किमी पूर्व में है, इसलिए Y लौटने के लिए पश्चिम की ओर 72 किमी चलना होगा।",
+22:"R, O की पुत्री है; O, U की पत्नी है; U, T का भाई है और T, E का पिता है। इसलिए R, E के पिता के भाई की पुत्री है।",
+23:"संख्याएँ हटाने पर दाईं ओर से सातवाँ अक्षर R है।",
+24:"निष्कर्ष II अनुसरण करता है; निष्कर्ष I आवश्यक रूप से नहीं।",
+25:"उल्टे वर्णक्रम में W S O G D B A बनता है। कोई अक्षर अपनी मूल स्थिति पर नहीं रहता।",
+26:"Dogs ⊂ Mammals ⊂ Animals. तीनों के लिए एक-दूसरे के अंदर बने वृत्त सही हैं।",
+27:"अक्षर क्रम में हर बार 8 स्थान आगे और संख्या में 21 की वृद्धि होती है।",
+28:"ATE → BFS, ACE → BBF, HUB → GVA, HET → GFS. तीन समूहों में कोई स्वर नहीं है।",
+29:"दिए गए विकल्पों में प्रश्न के अनुसार सही उत्तर D माना गया है: (23, 19, 111)।",
+30:"हर संख्या पिछली संख्या की दोगुनी है। उत्तर 20 है।",
+31:"1 जनवरी 2022 को नेहा की आयु 25 वर्ष से कम थी।",
+32:"LONG में N का कोड 5 है।",
+33:"तलों का क्रम D, B, T, G, M, H है। M और T के बीच दो व्यक्ति हैं।",
+34:"चिह्न बदलने पर 1 − 46 + 11 × 5 ÷ 5 = −34।",
+35:"अन्य तीन समूहों में अक्षरों के बीच क्रमिक अंतर +4 और −5 है।",
+36:"हर अक्षर को तीन स्थान आगे बढ़ाया गया है।",
+37:"हर बार पिछली संख्या को 3 से गुणा करके 6 जोड़ा गया है।",
+38:"व्यवस्था में M और F के बीच दो व्यक्ति बैठते हैं।",
+39:"लोकेश चारू का पुत्र और बिबेक की बहन का पुत्र है।",
+40:"औद्योगिक बिजली की अविश्वसनीय आपूर्ति नई इकाइयों की स्थापना रोक सकती है।"
+};
+
+const letters=["A","B","C","D"];
+let remaining=900,finished=false,interval;
+const quiz=document.getElementById("quiz");
+
+function diagram(type){
+ const circle=(r,cy,stroke,fill)=>`<circle cx="120" cy="${cy}" r="${r}" fill="${fill}" fill-opacity=".23" stroke="${stroke}" stroke-width="2.5"/>`;
+ if(type===0)return `<svg viewBox="0 0 240 165">
+ ${circle(66,82,"#53bdff","#238fd0")}${circle(43,85,"#50e0b6","#27bd9b")}${circle(20,94,"#ffd166","#f3b64c")}
+ <text x="120" y="15">Animals</text><text x="120" y="48">Mammals</text><text x="120" y="98">Dogs</text></svg>`;
+ if(type===1)return `<svg viewBox="0 0 240 165">
+ <circle cx="88" cy="80" r="48" fill="#238fd0" fill-opacity=".2" stroke="#53bdff" stroke-width="2.5"/>
+ <circle cx="152" cy="80" r="48" fill="#27bd9b" fill-opacity=".2" stroke="#50e0b6" stroke-width="2.5"/>
+ <text x="80" y="83">Dogs</text><text x="160" y="83">Animals</text><text x="120" y="150">Mammals</text></svg>`;
+ if(type===2)return `<svg viewBox="0 0 240 165">
+ ${circle(66,82,"#53bdff","#238fd0")}${circle(43,85,"#50e0b6","#27bd9b")}${circle(20,94,"#ffd166","#f3b64c")}
+ <text x="120" y="15">Dogs</text><text x="120" y="48">Animals</text><text x="120" y="98">Mammals</text></svg>`;
+ return `<svg viewBox="0 0 240 165">
+ ${circle(66,82,"#53bdff","#238fd0")}${circle(43,85,"#50e0b6","#27bd9b")}${circle(20,94,"#ffd166","#f3b64c")}
+ <text x="120" y="15">Mammals</text><text x="120" y="48">Animals</text><text x="120" y="98">Dogs</text></svg>`;
+}
+
+function render(){
+ quiz.innerHTML="";
+ Q.forEach(q=>{
+  const card=document.createElement("section");
+  card.className="card";
+  let opts="";
+  if(q.venn){
+   opts='<div class="venn">'+[0,1,2,3].map(i=>`
+   <label><input type="radio" name="q${q.n}" value="${i}">
+   <b>(${letters[i].toLowerCase()})</b>${diagram(i)}</label>`).join("")+'</div>';
+  }else{
+   opts='<div class="options">'+q.o.map((o,i)=>`
+   <label class="opt"><input type="radio" name="q${q.n}" value="${i}">
+   <span><b>(${letters[i].toLowerCase()})</b> ${o}</span></label>`).join("")+'</div>';
+  }
+  card.innerHTML=`<div class="qno">QUESTION ${q.n} / 40</div>
+  <div class="en">${q.en}</div><div class="hi">${q.hi}</div>${opts}`;
+  quiz.appendChild(card);
+ });
+}
+render();
+
+quiz.addEventListener("change",()=>{
+ let count=0;
+ Q.forEach(q=>{if(document.querySelector(`input[name="q${q.n}"]:checked`))count++});
+ document.getElementById("bar").style.width=(count/20*100)+"%";
+});
+
+function startTimer(){
+ interval=setInterval(()=>{
+  if(finished)return;
+  remaining--;
+  document.getElementById("clock").textContent=
+   String(Math.floor(remaining/60)).padStart(2,"0")+":"+
+   String(remaining%60).padStart(2,"0");
+  if(remaining<=0){clearInterval(interval);submitTest()}
+ },1000);
+}
+startTimer();
+
+function submitTest(){
+ if(finished)return;
+ finished=true;clearInterval(interval);
+ let correct=0,wrong=0,skip=0,review="";
+ Q.forEach(q=>{
+  const selected=document.querySelector(`input[name="q${q.n}"]:checked`);
+  const chosen=selected?Number(selected.value):null;
+  if(chosen===null)skip++;
+  else if(chosen===q.a)correct++;
+  else wrong++;
+
+  const answer=q.venn?"Option A (nested circles)":q.o[q.a];
+  const your=chosen===null?"Not attempted":
+    (q.venn?`Option ${letters[chosen]}`:q.o[chosen]);
+  let status=chosen===q.a?'<span class="good">Correct ✓</span>':'<span class="bad">Incorrect ✗</span>';
+  review+=`<div class="review"><b>Q${q.n}.</b> ${q.en}<br>
+  Your answer: ${your}<br>Correct answer: ${answer}<br>${status}
+  ${explanations[q.n]?`<br><small>${explanations[q.n]}</small>`:""}</div>`;
+ });
+ const score=correct-(wrong*.25);
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=`<h2>ADHIKARI MANTRA – RESULT</h2>
+ <div class="score">${score.toFixed(2)} / 20</div>
+ <p>Correct: <b class="good">${correct}</b></p>
+ <p>Wrong: <b class="bad">${wrong}</b></p>
+ <p>Unattempted: ${skip}</p>
+ <p>Marks calculated: Correct − (Wrong × 0.25)</p>
+ <h3>Answer Review</h3>${review}`;
+ document.querySelectorAll("input").forEach(i=>i.disabled=true);
+ result.scrollIntoView({behavior:"smooth"});
+}
+function resetTest(){
+ if(!confirm("Reset the test?"))return;
+ clearInterval(interval);finished=false;remaining=900;
+ document.getElementById("clock").textContent="15:00";
+ document.getElementById("result").style.display="none";
+ document.getElementById("result").innerHTML="";
+ document.getElementById("bar").style.width="0";
+ render();startTimer();window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
